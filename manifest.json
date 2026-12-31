@@ -1,0 +1,32 @@
+
+{
+  "manifest_version": 3,
+  "name": "YouTube 3X Speed",
+  "version": "1.0",
+  "description": "Watch YouTube videos at 3x speed",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "YouTube 3X Speed"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "commands": {
+    "toggle-speed": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Toggle playback speed"
+    }
+  }
+}
